@@ -25,6 +25,9 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    # Connect GitHub Environment
+    environment: production
+
     steps:
 
       # Step 1: Get repository code
@@ -61,15 +64,28 @@ jobs:
             exit 1
           fi
 
-      # Step 5: Validate JavaScript syntax
-      - name: Validate JavaScript
+      # Step 5: Setup Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
+      # Step 6: Validate JavaScript
       - name: Check JavaScript Syntax
         run: node --check script.js
 
-      # Step 6: Workflow success
+      # Step 7: Check Environment Secret
+      - name: Check Environment Secret
+        env:
+          MY_SECRET_KEY: ${{ secrets.MY_SECRET_KEY }}
+        run: |
+          if [ -n "$MY_SECRET_KEY" ]; then
+            echo "Environment secret is configured"
+          else
+            echo "Environment secret is missing"
+            exit 1
+          fi
+
+      # Step 8: Workflow success
       - name: Build Status
         run: echo "Ecommerce website validation successful!"
