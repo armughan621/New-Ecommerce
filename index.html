@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoply - Ecommerce Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">Shoply<span>.</span></div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#products">Products</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="cart">
+            🛒 Cart (<span id="cartCount">0</span>)
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Discover Your<br>Favorite Products</h1>
+            <p>
+                Shop the latest trends and find everything
+                you need at amazing prices.
+            </p>
+            <a href="#products" class="btn">Shop Now</a>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900"
+                 alt="Fashion collection">
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+
+        <h2>Our Products</h2>
+        <p class="subtitle">Explore our latest collection</p>
+
+        <div class="filters">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search products..."
+            >
+
+            <select id="categoryFilter">
+                <option value="All">All Categories</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Home">Home</option>
+            </select>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+
+        </div>
+
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2>Why Choose Shoply?</h2>
+        <p>
+            We provide quality products, affordable prices
+            and a simple shopping experience.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <h2>Shoply.</h2>
+        <p>© 2026 Shoply. All Rights Reserved.</p>
+        <p>Email: support@shoply.com</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
